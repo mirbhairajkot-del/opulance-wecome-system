@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPULANCE Reception Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f4ef;color:#333;padding:25px}
+h1{color:#9b793e;letter-spacing:2px}
+.container{max-width:850px;margin:auto}
+.card{background:white;padding:24px;border:1px solid #e5d8bd;border-radius:12px;margin-top:20px}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:7px;border:1px solid #d8c9aa;border-radius:6px;font-size:16px}
+button{margin-top:20px;padding:14px 25px;background:#a7864b;color:white;border:0;border-radius:6px;font-size:16px;cursor:pointer}
+.links a{display:block;margin:12px 0;color:#8b6a35}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>OPULANCE</h1>
+<p>VIP RECEPTION DASHBOARD</p>
+
+<div class="card">
+<h2>Client Welcome Entry</h2>
+
+<label>Select TV Location</label>
+<select id="location">
+<option value="VIP Room - 01">VIP Room - 01</option>
+<option value="VIP Room - 02">VIP Room - 02</option>
+<option value="VIP Lounge">VIP Lounge</option>
+</select>
+
+<label>Client Name</label>
+<input id="client" placeholder="Enter client name">
+
+<label>Services</label>
+<input id="services" placeholder="Enter services">
+
+<label>Beauty Expert</label>
+<input id="expert" placeholder="Enter beauty expert name">
+
+<button onclick="saveWelcome()">SAVE & UPDATE TV</button>
+<p id="message"></p>
+</div>
+
+<div class="card links">
+<h2>TV Screen Links</h2>
+<a href="/screen?location=VIP%20Room%20-%2001" target="_blank">Open VIP Room - 01 TV</a>
+<a href="/screen?location=VIP%20Room%20-%2002" target="_blank">Open VIP Room - 02 TV</a>
+<a href="/screen?location=VIP%20Lounge" target="_blank">Open VIP Lounge TV</a>
+</div>
+</div>
+
+<script>
+async function saveWelcome(){
+const data={
+location:document.getElementById("location").value,
+client_name:document.getElementById("client").value,
+services:document.getElementById("services").value,
+expert:document.getElementById("expert").value
+};
+const message=document.getElementById("message");
+try{
+const response=await fetch("/api/welcome",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+message.textContent=response.ok?"Saved successfully!":"Error: "+(result.error||"Please try again");
+}catch(error){
+message.textContent="Server connection error.";
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPULANCE Welcome</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}
+.stage{position:relative;width:100vw;height:100vh;background:#fff}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.client{position:absolute;left:20%;top:53.6%;width:60%;height:13.3%;display:flex;align-items:center;justify-content:center;text-align:center;color:#080808;font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,4.6vw,72px);font-style:italic;font-weight:bold;line-height:1.05;white-space:nowrap;overflow:hidden;padding:0 2%;}
+@media (max-aspect-ratio: 4/3){.client{font-size:clamp(20px,4vw,48px)}}
+</style>
+</head>
+<body>
+<div class="stage">
+<img class="art" src="opulance_welcome_template.png" alt="OPULANCE Welcome Screen">
+<div class="client" id="client"></div>
+</div>
+<script>
+async function refresh(){
+ try{
+  const p=new URLSearchParams(location.search);
+  const locationName=p.get('location')||'VIP Room - 01';
+  const r=await fetch('/api/welcome?location='+encodeURIComponent(locationName));
+  const d=await r.json();
+  if(d&&d.client_name){document.getElementById('client').textContent='Dear '+d.client_name;}
+  else{document.getElementById('client').textContent='';}
+ }catch(e){console.log('Welcome refresh error',e);}
+}
+refresh();
+setInterval(refresh,2000);
+</script>
+</body>
+</html>
