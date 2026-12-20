@@ -1,0 +1,14 @@
+{
+  "name": "opulance-new-system",
+  "version": "1.0.0",
+  "description": "OPULANCE Salon Welcome System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.50.0",
+    "express": "^5.1.0",
+    "dotenv": "^16.4.7"
+  }
+}
