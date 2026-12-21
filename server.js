@@ -7,7 +7,9 @@ const app = express();
 
 app.use(express.json());
 app.use(express.static(__dirname));
-
+app.get("/screen", (req, res) => {
+  res.sendFile(__dirname + "/screen.html");
+});
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_PUBLISHABLE_KEY
