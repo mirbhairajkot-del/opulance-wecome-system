@@ -6,10 +6,12 @@ const { createClient } = require("@supabase/supabase-js");
 const app = express();
 
 app.use(express.json());
-app.use(express.static(__dirname));  process.env.SUPABASE_URL,
+app.use(express.static(__dirname));
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
   process.env.SUPABASE_PUBLISHABLE_KEY
 );
-
 app.get("/api/welcome", async (req, res) => {
   const { location } = req.query;
 
