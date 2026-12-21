@@ -6,8 +6,7 @@ const { createClient } = require("@supabase/supabase-js");
 const app = express();
 
 app.use(express.json());
-app.use(express.static("public"));const supabase = createClient(
-  process.env.SUPABASE_URL,
+app.use(express.static(__dirname));  process.env.SUPABASE_URL,
   process.env.SUPABASE_PUBLISHABLE_KEY
 );
 
