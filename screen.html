@@ -23,8 +23,7 @@ async function refresh(){
  try{
   const p=new URLSearchParams(location.search);
   const locationName=p.get('location')||'VIP Room - 01';
-  const r=await fetch('/api/welcome?location='+encodeURIComponent(locationName));
-  const d=await r.json();
+const r=await fetch('/api/welcome?location='+encodeURIComponent(locationName),{cache:'no-store'});
   if(d&&d.client_name){document.getElementById('client').textContent='Dear '+d.client_name;}
   else{document.getElementById('client').textContent='';}
  }catch(e){console.log('Welcome refresh error',e);}
