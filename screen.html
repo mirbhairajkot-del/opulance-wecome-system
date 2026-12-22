@@ -25,8 +25,9 @@ async function refresh(){
   const locationName=p.get('location')||'VIP Room - 01';
 const r=await fetch('/api/welcome?location='+encodeURIComponent(locationName),{cache:'no-store'});
   const d=await r.json();
-document.getElementById('client').textContent = d.client_name ? 'Dear ' + d.client_name : '';  
- }catch(e){console.log('Welcome refresh error',e);}
+if (d.client_name && d.client_name.trim()) {
+  document.getElementById('client').textContent = 'Dear ' + d.client_name;
+} }catch(e){console.log('Welcome refresh error',e);}
 }
 refresh();
 setInterval(refresh,2000);
