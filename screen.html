@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPULANCE Welcome</title>
+<title>OPULANCE SALON - Welcome</title>
 
 <style>
 * {
@@ -16,7 +16,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #ffffff;
+  background: #fff9f4;
 }
 
 .stage {
@@ -24,6 +24,7 @@ html, body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  background: #fff9f4;
 }
 
 .art {
@@ -31,54 +32,67 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
+  display: block;
 }
 
-.client {
+/* Dynamic client name */
+.client-cover {
   position: absolute;
-  left: 12%;
-  top: 53.6%;
-  width: 76%;
-  height: 13.3%;
+  left: 10%;
+  top: 33%;
+  width: 65%;
+  height: 13%;
+  background: #fff9f4;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-
-element.style.setProperty("color", "#000000", "important");  font-family: Georgia, serif;
-  font-size: clamp(28px, 4.5vw, 64px) !important;
-  font-weight: 700 !important;
-  font-style: italic;
-  line-height: 1.1;
-
-  white-space: nowrap;
-  overflow: hidden;
-  padding: 0 3%;
   z-index: 5;
+  overflow: hidden;
+}
+
+.client {
+  width: 100%;
+  text-align: center;
+  color: #800018 !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(25px, 4.5vw, 68px);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  padding: 0 5px;
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .client {
+    font-size: clamp(20px, 4vw, 48px);
+  }
 }
 </style>
 </head>
 
 <body>
-
 <div class="stage">
+
   <img
     class="art"
-    src="/opulance_welcome_template.png"
-    alt="OPULANCE Welcome"
+    src="/OPULANCE_HEART-DESING.png"
+    alt="OPULANCE SALON Welcome"
   >
 
-  <div
-    id="client"
-    class="client"
-    style="color:#4A2C1A !important; font-weight:700 !important;"
-  ></div>
+  <div class="client-cover">
+    <div class="client" id="client">
+      Dear Valued Guest
+    </div>
+  </div>
+
 </div>
 
 <script>
 async function refreshWelcome() {
   try {
-    const params = new URLSearchParams(location.search);
+    const params = new URLSearchParams(window.location.search);
+
     const locationName =
       params.get("location") || "VIP Room - 01";
 
@@ -91,6 +105,7 @@ async function refreshWelcome() {
     if (!response.ok) return;
 
     const data = await response.json();
+
     const element = document.getElementById("client");
 
     if (data.client_name && data.client_name.trim()) {
@@ -98,20 +113,16 @@ async function refreshWelcome() {
 
       element.textContent = fullName;
 
-      const availableWidth = element.clientWidth - 20;
-      let fontSize = 64;
-
+      let fontSize = 68;
       element.style.fontSize = fontSize + "px";
 
       while (
-        element.scrollWidth > availableWidth &&
-        fontSize > 22
+        element.scrollWidth > element.clientWidth &&
+        fontSize > 20
       ) {
         fontSize -= 2;
         element.style.fontSize = fontSize + "px";
       }
-
-element.style.setProperty("color", "#4A2C1A", "important");      element.style.fontWeight = "700";
     }
   } catch (error) {
     console.log("Welcome update error:", error);
