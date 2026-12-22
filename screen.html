@@ -112,8 +112,7 @@ async function refreshWelcome() {
         element.style.fontSize = fontSize + "px";
       }
 
-      element.style.color = "#4A2C1A";
-      element.style.fontWeight = "700";
+element.style.setProperty("color", "#4A2C1A", "important");      element.style.fontWeight = "700";
     }
   } catch (error) {
     console.log("Welcome update error:", error);
