@@ -37,13 +37,13 @@ html, body {
   display: block;
 }
 
-/* Transparent name cover with original artwork underneath */
+/* Dynamic client name area */
 .name-cover {
   position: absolute;
   left: 7.1%;
   top: 15.9%;
-  width: 55%;
-  height: 8.2%;
+  width: 65%;
+  height: 12%;
 
   background-image: url("/opulance_welcome_green.webp");
   background-repeat: no-repeat;
@@ -67,12 +67,13 @@ html, body {
   background: transparent;
   border: none;
   font-family: Georgia, "Times New Roman", serif;
-font-size: clamp(48px, 7vw, 100px);  line-height: 1.1;
+  font-size: clamp(60px, 9vh, 120px);
+  font-weight: 700;
+  line-height: 1;
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
 }
-
 </style>
 </head>
 
@@ -120,14 +121,14 @@ async function refreshWelcome() {
 
     element.textContent = name + ",";
 
-    let size = 90;
+    let size = 110;
     element.style.fontSize = size + "px";
 
     const availableWidth = element.clientWidth - 10;
 
     while (
       element.scrollWidth > availableWidth &&
-      size > 20
+      size > 60
     ) {
       size -= 2;
       element.style.fontSize = size + "px";
