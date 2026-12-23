@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPULANCE SALON - Welcome</title>
+<title>OPULANCE Welcome</title>
 
 <style>
 * {
@@ -13,11 +13,10 @@
 
 html, body {
   margin: 0;
-  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #002712;
+  background: #003b22;
 }
 
 .stage {
@@ -25,7 +24,7 @@ html, body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #002712;
+  background: #003b22;
 }
 
 .art {
@@ -34,37 +33,33 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: fill;
-  display: block;
 }
 
-/* Hide only the original placeholder text */
-.client-cover {
+/* Client name position */
+.name-cover {
   position: absolute;
-  left: 6.4%;
-  top: 14.2%;
-  width: 36.5%;
-  height: 10.2%;
-  background: #013019;
+  left: 6.5%;
+  top: 14.5%;
+  width: 47%;
+  height: 11%;
+  background: #003b22;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   overflow: hidden;
-  z-index: 5;
+  z-index: 2;
 }
 
-/* Live client name */
-#client {
+.client-name {
   width: 100%;
-  color: #f4e4c9;
+  color: #f5e8c7;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 4.2vw, 64px);
-  font-weight: 700;
+  font-size: clamp(22px, 4.2vw, 64px);
+  font-weight: bold;
   line-height: 1.1;
-  text-align: left;
   white-space: nowrap;
   overflow: hidden;
-  padding: 0;
-  margin: 0;
+  text-overflow: ellipsis;
 }
 
 </style>
@@ -77,11 +72,11 @@ html, body {
   <img
     class="art"
     src="/opulance_welcome_green.webp"
-    alt="OPULANCE SALON Welcome"
+    alt="OPULANCE Welcome"
   >
 
-  <div class="client-cover">
-    <div id="client"></div>
+  <div class="name-cover">
+    <div class="client-name" id="client"></div>
   </div>
 
 </div>
@@ -89,9 +84,7 @@ html, body {
 <script>
 async function refreshWelcome() {
   try {
-    const params = new URLSearchParams(
-      window.location.search
-    );
+    const params = new URLSearchParams(window.location.search);
 
     const locationName =
       params.get("location") || "VIP Lounge";
@@ -106,27 +99,14 @@ async function refreshWelcome() {
 
     const data = await response.json();
 
-    const element = document.getElementById("client");
-    const name = (data.client_name || "").trim();
+    const clientElement =
+      document.getElementById("client");
 
-    if (!name) {
-      element.textContent = "";
-      return;
-    }
-
-    element.textContent = name + ",";
-
-    let size = 64;
-    element.style.fontSize = size + "px";
-
-    const availableWidth = element.clientWidth - 10;
-
-    while (
-      element.scrollWidth > availableWidth &&
-      size > 20
-    ) {
-      size -= 2;
-      element.style.fontSize = size + "px";
+    if (data && data.client_name) {
+      clientElement.textContent =
+        data.client_name.trim();
+    } else {
+      clientElement.textContent = "";
     }
 
   } catch (error) {
