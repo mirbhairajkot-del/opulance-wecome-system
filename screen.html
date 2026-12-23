@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>OPULANCE SALON - Welcome</title>
 
 <style>
@@ -18,7 +17,7 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #fff9f4;
+  background: #002712;
 }
 
 .stage {
@@ -26,7 +25,7 @@ html, body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #fff9f4;
+  background: #002712;
 }
 
 .art {
@@ -38,36 +37,34 @@ html, body {
   display: block;
 }
 
-/* CLIENT NAME AREA */
-.client-area {
+/* Hide only the original placeholder text */
+.client-cover {
   position: absolute;
-  left: 8%;
-  top: 34%;
-  width: 70%;
-  height: 14%;
+  left: 6.4%;
+  top: 14.2%;
+  width: 36.5%;
+  height: 10.2%;
+  background: #013019;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
-  background: #fff9f4;
   z-index: 5;
 }
 
-/* CLIENT NAME */
+/* Live client name */
 #client {
   width: 100%;
-  margin: 0;
-  padding: 0 8px;
-  text-align: center;
-  color: #800018 !important;
-  background: transparent !important;
-  border: none !important;
+  color: #f4e4c9;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 5.2vw, 82px);
+  font-size: clamp(24px, 4.2vw, 64px);
   font-weight: 700;
   line-height: 1.1;
+  text-align: left;
   white-space: nowrap;
   overflow: hidden;
+  padding: 0;
+  margin: 0;
 }
 
 </style>
@@ -79,11 +76,11 @@ html, body {
 
   <img
     class="art"
-    src="/OPULANCE_HEART-DESING.png"
+    src="/opulance_welcome_green.webp"
     alt="OPULANCE SALON Welcome"
   >
 
-  <div class="client-area">
+  <div class="client-cover">
     <div id="client"></div>
   </div>
 
@@ -92,7 +89,6 @@ html, body {
 <script>
 async function refreshWelcome() {
   try {
-
     const params = new URLSearchParams(
       window.location.search
     );
@@ -111,7 +107,6 @@ async function refreshWelcome() {
     const data = await response.json();
 
     const element = document.getElementById("client");
-
     const name = (data.client_name || "").trim();
 
     if (!name) {
@@ -119,16 +114,16 @@ async function refreshWelcome() {
       return;
     }
 
-    element.textContent = name;
+    element.textContent = name + ",";
 
-    let size = 82;
+    let size = 64;
     element.style.fontSize = size + "px";
 
-    const availableWidth = element.clientWidth - 20;
+    const availableWidth = element.clientWidth - 10;
 
     while (
       element.scrollWidth > availableWidth &&
-      size > 28
+      size > 20
     ) {
       size -= 2;
       element.style.fontSize = size + "px";
@@ -140,7 +135,6 @@ async function refreshWelcome() {
 }
 
 refreshWelcome();
-
 setInterval(refreshWelcome, 3000);
 </script>
 
