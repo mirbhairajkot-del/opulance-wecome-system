@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OPULANCE Reception Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f4ef;color:#333;padding:25px}
@@ -16,8 +18,10 @@ button{margin-top:20px;padding:14px 25px;background:#a7864b;color:white;border:0
 .links a{display:block;margin:12px 0;color:#8b6a35}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <h1>OPULANCE</h1>
 <p>VIP RECEPTION DASHBOARD</p>
 
@@ -46,33 +50,46 @@ button{margin-top:20px;padding:14px 25px;background:#a7864b;color:white;border:0
 
 <div class="card links">
 <h2>TV Screen Links</h2>
-<a href="/screen?location=VIP%20Room%20-%2001" target="_blank">Open VIP Room - 01 TV</a>
-<a href="/screen?location=VIP%20Room%20-%2002" target="_blank">Open VIP Room - 02 TV</a>
-<a href="/screen?location=VIP%20Lounge" target="_blank">Open VIP Lounge TV</a>
+
+<a href="https://opulance-wecome-system.onrender.com/screen?location=VIP%20Room%20-%2001" target="_blank">Open VIP Room - 01 TV</a>
+
+<a href="https://opulance-wecome-system.onrender.com/screen?location=VIP%20Room%20-%2002" target="_blank">Open VIP Room - 02 TV</a>
+
+<a href="https://opulance-wecome-system.onrender.com/screen?location=VIP%20Lounge" target="_blank">Open VIP Lounge TV</a>
+
 </div>
 </div>
 
 <script>
 async function saveWelcome(){
+
 const data={
 location:document.getElementById("location").value,
 client_name:document.getElementById("client").value,
 services:document.getElementById("services").value,
 expert:document.getElementById("expert").value
 };
+
 const message=document.getElementById("message");
+
 try{
 const response=await fetch("/api/welcome",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify(data)
 });
+
 const result=await response.json();
-message.textContent=response.ok?"Saved successfully!":"Error: "+(result.error||"Please try again");
+
+message.textContent=response.ok
+?"Saved successfully!"
+:"Error: "+(result.error||"Please try again");
+
 }catch(error){
 message.textContent="Server connection error.";
 }
 }
 </script>
+
 </body>
 </html>
